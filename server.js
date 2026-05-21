@@ -12,7 +12,7 @@ const jwt = require("jsonwebtoken");
 
 const app = express();
 const PORT = 5000;
-const JWT_SECRET = "nexusai_secret_key_123";
+const JWT_SECRET = process.env.JWT_SECRET;
 
 app.use(cors());
 app.use(express.json());
@@ -22,7 +22,7 @@ const pool = new Pool({
   user: "postgres",
   host: "localhost",
   database: "chatbot_db",
-  password: "sallarkhan123",
+  password: process.env.DB_PASSWORD,
   port: 5432,
 });
 
